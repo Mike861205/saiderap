@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e63e6d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d42a5b;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Base styles */
+body {
+  @apply bg-dark-500 text-white font-body;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent zoom on input focus for iOS */
+@media screen and (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-accent-500;
+  }
+  
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-lg border border-white/5;
+  }
+  
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(230, 62, 109, 0.3);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 30px rgba(212, 160, 10, 0.3);
+  }
+
+  /* Safe area for notched devices */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Animations */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-heading 
+           text-sm md:text-base uppercase tracking-wider rounded-lg hover:from-primary-500 hover:to-primary-400 
+           transition-all duration-300 active:scale-95 md:hover:scale-105 hover:shadow-lg hover:shadow-primary-500/30;
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 md:px-8 md:py-4 border-2 border-white/30 text-white font-heading text-sm md:text-base 
+           uppercase tracking-wider rounded-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300
+           active:scale-95;
+  }
+  
+  .section-title {
+    @apply font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide;
+  }
+  
+  .section-subtitle {
+    @apply font-heading text-sm md:text-base lg:text-lg text-gray-400 uppercase tracking-widest;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-500 md:hover:scale-[1.02] md:hover:-translate-y-2 active:scale-[0.98];
+  }
+}
+
+/* Hide scrollbar for horizontal scroll sections */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Touch-friendly tap targets */
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Prevent text selection on interactive elements for mobile */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Improve touch scrolling */
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Fix for fixed elements on mobile */
+@supports (-webkit-touch-callout: none) {
+  .fixed-mobile {
+    position: fixed;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+}
+
+/* Responsive container padding */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Loading animation */
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #e63e6d;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+.loader::after {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-bottom-color: #d4a00a;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
